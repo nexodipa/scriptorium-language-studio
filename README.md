@@ -1,4 +1,16 @@
-# Scriptorium Website
+# Scriptorium Language Studio
+
+**Hojas bilingües para tener a mano al leer lenguas antiguas.** Scriptorium reúne escritura, paradigmas y convenciones en materiales breves, con referencias para contrastarlos y notas cuando una lectura o reconstrucción es discutida.
+
+[**Explorar las hojas →**](https://nexodipa.github.io/scriptorium-language-studio/#tienda) · [**Ver la hoja de egipcio →**](https://nexodipa.github.io/scriptorium-language-studio/#gratis) · [Biblioteca](https://nexodipa.github.io/scriptorium-language-studio/#biblioteca) · [Traducción y localización](https://nexodipa.github.io/scriptorium-language-studio/traduccion.html)
+
+La colección presenta latín, griego antiguo, sánscrito, futhark antiguo, arameo y nórdico antiguo en español e inglés. La muestra de egipcio reúne 24 signos uniliterales; la web permite dejar el correo para acceder a la descarga. Consulta la ficha de cada hoja para comprobar si la compra está habilitada. Son herramientas de consulta, no cursos completos ni traducciones certificadas.
+
+*English: Bilingual quick-reference sheets for ancient languages. Browse the collection or start with the Egyptian uniliteral signs.*
+
+## Documentación del sitio
+
+La portada muestra la colección y sus muestras; la sección de traducción y localización tiene su propia página. Las notas de localización de abajo documentan el sitio multilingüe y no implican que toda la tienda o sus documentos estén disponibles en doce idiomas.
 
 Professional static website for Scriptorium, a translation, localization and documentation studio.
 
