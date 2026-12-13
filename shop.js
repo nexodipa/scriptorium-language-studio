@@ -64,12 +64,6 @@
     });
   }
 
-  wire('free-form', 'free-msg', 'gratis-egipcio', 'hoja-gratis', function (ok) {
-    /* El archivo es público; se muestra aunque el registro del correo falle. */
-    var box = document.getElementById('free-ok');
-    if (box) { box.hidden = false; var a = box.querySelector('a'); if (a) a.focus(); }
-    var msg = document.getElementById('free-msg'); if (ok && msg) msg.textContent = '';
-  });
   wire('next-form', 'next-msg', 'aviso-general', 'proximamente', function (ok) {
     var m = document.getElementById('next-msg'); if (ok) m.textContent = I.ok;
   });
