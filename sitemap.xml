@@ -79,4 +79,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://nexodipa.github.io/scriptorium-language-studio/caligrafia.html</loc></url>
+  <url><loc>https://nexodipa.github.io/scriptorium-language-studio/calligraphy.html</loc></url>
 </urlset>
