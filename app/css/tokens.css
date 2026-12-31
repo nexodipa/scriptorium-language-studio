@@ -1,0 +1,148 @@
+/* Scriptorium PWA — Design Tokens & Webfont Declarations */
+/* Inherited from root shop.css & calligraphy.css for authentic editorial identity */
+
+@font-face {
+  font-family: Corm;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/corm-600.woff2) format("woff2");
+}
+@font-face {
+  font-family: Corm;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/corm-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: Corm;
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/corm-600i.woff2) format("woff2");
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/inter-400.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/inter-ext-400.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/inter-600.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/inter-ext-600.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/inter-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: NSerif;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/nserif-400.woff2) format("woff2");
+  unicode-range: U+0000-024F, U+1E00-1EFF;
+}
+@font-face {
+  font-family: NSerif;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/nserif-gr-400.woff2) format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: NSerif;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/nserif-grx-400.woff2) format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+@font-face {
+  font-family: Runic;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/runic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Deva;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/deva-sub.woff2) format("woff2");
+}
+@font-face {
+  font-family: Heb;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/heb-sub.woff2) format("woff2");
+}
+@font-face {
+  font-family: Hiero;
+  font-display: swap;
+  src: url(../../assets/shop/fonts/hiero-sub.woff2) format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --ink: #0b0a0a;
+  --ink2: #1a1513;
+  --ink-soft: #2c2421;
+  --bone: #f5eee1;
+  --bone2: #e9dfcc;
+  --paper: #fffdf8;
+  --crimson: #a3151f;
+  --crimson-d: #7d0f17;
+  --crimson-wash: #f7e6e7;
+  --red-lt: #ff7a80;
+  --mute: #4a4340;
+  --mute-lt: #d9cfbd;
+  --line: #cfc3ac;
+  --line-dark: #3f3530;
+  --ok: #1f6b45;
+  --ok-bg: #e7f3ec;
+  --warn: #8c4f0a;
+  --warn-bg: #fbf1df;
+  --r: 6px;
+  --r-sm: 4px;
+  --shadow-sm: 0 2px 0 rgba(11, 10, 10, 0.08);
+  --shadow-md: 0 6px 20px rgba(11, 10, 10, 0.08);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+
+  /* Font stacks with full-coverage Google Fonts fallbacks for subsetted scripts */
+  --font-display: Corm, "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-hiero: Hiero, "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", serif;
+  --font-greek: NSerif, "Noto Serif", Georgia, serif;
+  --font-deva: Deva, "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
+  --font-runic: Runic, "Noto Sans Runic", "Segoe UI Historic", serif;
+  --font-heb: Heb, "Noto Serif Hebrew", "Times New Roman", serif;
+  --font-ja: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+  --font-cn: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --font-tw: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", PMingLiU, serif;
+  --font-latin: "Noto Serif", Corm, Georgia, serif;
+}

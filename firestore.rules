@@ -1,0 +1,256 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - /study_cards/{cardDocId} (ID: {uid}_{itemId}) -> ownerId (string, immutable, <=128),
+//   itemId (string, immutable, <=64), scriptId (string, immutable, <=24),
+//   repetitions (int 0..10000), intervalDays (number 0..36500), easeFactor (number 1.3..10),
+//   lapses (int 0..10000), lastReviewedAt (int 0..4102444800000), nextDueAt (int 0..4102444800000),
+//   updatedAt (timestamp == request.time)
+// - /study_notes/{noteId} (ID: {uid}_{refId}) -> ownerId (string, immutable, <=128),
+//   refId (string, immutable, <=64), scriptId (string, immutable, <=24),
+//   title (string, <=120), body (string, <=2000), bookmarked (bool),
+//   createdAt (timestamp, immutable), updatedAt (timestamp == request.time)
+// - /exercise_progress/{progressId} (ID: {uid}_{exerciseId}) -> ownerId (string, immutable, <=128),
+//   exerciseId (string, immutable, <=64), moduleId (string, immutable, m0|m1|m2|m3|grc-m1),
+//   isCorrect (bool), attempts (int 1..10000), updatedAt (timestamp == request.time)
+// - /a4_presets/{presetId} (ID: {uid}_{uuid}) -> ownerId (string, immutable, <=128),
+//   title (string 1..120), sections (list <=12 of string 1..32), includeBookmarks (bool),
+//   createdAt (timestamp, immutable), updatedAt (timestamp == request.time)
+// - /user_stats/{userId} (ID: {uid}) -> ownerId (string, immutable, <=128),
+//   reviewsTotal (int 0..1000000), streakDays (int 0..36500),
+//   lastStudyDate (string YYYY-MM-DD or empty), dailyCount (int 0..10000),
+//   dailyGoal (int 1..500), updatedAt (timestamp == request.time)
+// - /user_entitlements/{userId} -> uid (string), unlockedProducts (list), demoUnlock (bool),
+//   source (optional string), licenseKeyHash (optional string), updatedAt (timestamp)
+//   [Server-owned via Firebase Admin SDK]
+// - /redeemed_keys/{keyHash} -> uid (string), productCode (string), purchaseId (string),
+//   source (string), revoked (bool), redeemedAt (timestamp), revokedAt (optional timestamp)
+//   [Server-owned via Firebase Admin SDK]
+//
+// Access Matrix:
+// - study_cards: get/list/update/delete by owner (ownerId == auth.uid); create by owner with ID == uid + '_' + itemId
+// - study_notes: get/list/update/delete by owner (ownerId == auth.uid); create by owner with ID == uid + '_' + refId
+// - exercise_progress: get/list/update/delete by owner (ownerId == auth.uid); create by owner with ID == uid + '_' + exerciseId
+// - a4_presets: get/list/update/delete by owner (ownerId == auth.uid); create by owner with ID prefix uid + '_'
+// - user_stats: get/create/update/delete by owner (auth.uid == userId); list denied
+// - user_entitlements: get by owner (auth.uid == userId); list/create/update/delete denied (server only)
+// - redeemed_keys: all client reads/writes denied (server only)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwnerList() {
+      return isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated()
+        && resource != null
+        && resource.data.get('ownerId', null) == request.auth.uid;
+    }
+
+    function isOwnDocPrefix(docId) {
+      return isAuthenticated()
+        && docId.size() > request.auth.uid.size() + 1
+        && docId[0:request.auth.uid.size() + 1] == request.auth.uid + '_';
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isSafeId(val, maxLen) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= maxLen
+        && val.matches("^[a-zA-Z0-9_-]+$");
+    }
+
+    function isValidScriptId(val) {
+      return val in ['H00', 'H01', 'H02', 'H03', 'H04', 'H05', 'H06', 'latin-m1', 'latin-m2', 'latin-m3', 'greek-m1', 'saved'];
+    }
+
+    function isValidSectionAt(arr, i) {
+      return arr.size() <= i
+        || (arr[i] is string && arr[i].size() >= 1 && arr[i].size() <= 32);
+    }
+
+    function isValidStudyCard(data) {
+      return hasRequiredFields(data, ['ownerId', 'itemId', 'scriptId', 'repetitions', 'intervalDays', 'easeFactor', 'lapses', 'lastReviewedAt', 'nextDueAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'itemId', 'scriptId', 'repetitions', 'intervalDays', 'easeFactor', 'lapses', 'lastReviewedAt', 'nextDueAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isSafeId(data.itemId, 64)
+        && isValidScriptId(data.scriptId)
+        && data.repetitions is int && data.repetitions >= 0 && data.repetitions <= 10000
+        && data.intervalDays is number && data.intervalDays >= 0 && data.intervalDays <= 36500
+        && data.easeFactor is number && data.easeFactor >= 1.3 && data.easeFactor <= 10
+        && data.lapses is int && data.lapses >= 0 && data.lapses <= 10000
+        && data.lastReviewedAt is int && data.lastReviewedAt >= 0 && data.lastReviewedAt <= 4102444800000
+        && data.nextDueAt is int && data.nextDueAt >= 0 && data.nextDueAt <= 4102444800000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudyNote(data) {
+      return hasRequiredFields(data, ['ownerId', 'refId', 'scriptId', 'title', 'body', 'bookmarked', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'refId', 'scriptId', 'title', 'body', 'bookmarked', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isSafeId(data.refId, 64)
+        && isValidScriptId(data.scriptId)
+        && data.title is string && data.title.size() <= 120
+        && data.body is string && data.body.size() <= 2000
+        && data.bookmarked is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExerciseProgress(data) {
+      return hasRequiredFields(data, ['ownerId', 'exerciseId', 'moduleId', 'isCorrect', 'attempts', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'exerciseId', 'moduleId', 'isCorrect', 'attempts', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isSafeId(data.exerciseId, 64)
+        && data.moduleId in ['m0', 'm1', 'm2', 'm3', 'grc-m1']
+        && data.isCorrect is bool
+        && data.attempts is int && data.attempts >= 1 && data.attempts <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserStats(data) {
+      return hasRequiredFields(data, ['ownerId', 'reviewsTotal', 'streakDays', 'lastStudyDate', 'dailyCount', 'dailyGoal', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'reviewsTotal', 'streakDays', 'lastStudyDate', 'dailyCount', 'dailyGoal', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.reviewsTotal is int && data.reviewsTotal >= 0 && data.reviewsTotal <= 1000000
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 36500
+        && data.lastStudyDate is string && data.lastStudyDate.size() <= 10 && data.lastStudyDate.matches("^([0-9]{4}-[0-9]{2}-[0-9]{2})?$")
+        && data.dailyCount is int && data.dailyCount >= 0 && data.dailyCount <= 10000
+        && data.dailyGoal is int && data.dailyGoal >= 1 && data.dailyGoal <= 500
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidA4Preset(data) {
+      return hasRequiredFields(data, ['ownerId', 'title', 'sections', 'includeBookmarks', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(data, ['ownerId', 'title', 'sections', 'includeBookmarks', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.sections is list && data.sections.size() <= 12
+        && isValidSectionAt(data.sections, 0)
+        && isValidSectionAt(data.sections, 1)
+        && isValidSectionAt(data.sections, 2)
+        && isValidSectionAt(data.sections, 3)
+        && isValidSectionAt(data.sections, 4)
+        && isValidSectionAt(data.sections, 5)
+        && isValidSectionAt(data.sections, 6)
+        && isValidSectionAt(data.sections, 7)
+        && isValidSectionAt(data.sections, 8)
+        && isValidSectionAt(data.sections, 9)
+        && isValidSectionAt(data.sections, 10)
+        && isValidSectionAt(data.sections, 11)
+        && data.includeBookmarks is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /study_cards/{cardDocId} {
+      allow list: if isDocOwnerList();
+      allow get: if isDocOwner() || (resource == null && isOwnDocPrefix(cardDocId));
+      allow delete: if isDocOwner();
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && cardDocId == request.auth.uid + '_' + request.resource.data.itemId
+        && isValidStudyCard(request.resource.data)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isDocOwner()
+        && isValidStudyCard(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'itemId', 'scriptId'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /study_notes/{noteId} {
+      allow list: if isDocOwnerList();
+      allow get: if isDocOwner() || (resource == null && isOwnDocPrefix(noteId));
+      allow delete: if isDocOwner();
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && noteId == request.auth.uid + '_' + request.resource.data.refId
+        && isValidStudyNote(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isDocOwner()
+        && isValidStudyNote(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'refId', 'scriptId', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /exercise_progress/{progressId} {
+      allow list: if isDocOwnerList();
+      allow get: if isDocOwner() || (resource == null && isOwnDocPrefix(progressId));
+      allow delete: if isDocOwner();
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && progressId == request.auth.uid + '_' + request.resource.data.exerciseId
+        && isValidExerciseProgress(request.resource.data)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isDocOwner()
+        && isValidExerciseProgress(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'exerciseId', 'moduleId'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /a4_presets/{presetId} {
+      allow list: if isDocOwnerList();
+      allow get, delete: if isDocOwner();
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isOwnDocPrefix(presetId)
+        && isSafeId(presetId[request.auth.uid.size() + 1:presetId.size()], 64)
+        && isValidA4Preset(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isDocOwner()
+        && isValidA4Preset(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /user_stats/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidUserStats(request.resource.data)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidUserStats(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /user_entitlements/{userId} {
+      allow get: if isOwner(userId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /redeemed_keys/{keyHash} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

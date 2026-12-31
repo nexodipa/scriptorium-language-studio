@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scriptorium | Estudio de Lenguas Antiguas y Filología</title>
+  <meta name="description" content="Atlas interactivo de 7 escrituras antiguas, repetición espaciada, estudio de caligrafía, lector morfológico de latín con tutor filológico y hojas A4 imprimibles.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/logo-icon.png">
+
+  <!-- Full-coverage Google Fonts fallbacks for subsetted ancient scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Runic&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip" href="#app-main" id="skip-link">Saltar al contenido</a>
+
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#atlas" aria-label="Scriptorium">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name">SCRIPTORIUM</span>
+          <span class="brand__sub" id="brand-sub">Estudio de filología</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="#atlas" data-route="atlas">Atlas</a>
+        <a href="#practicar" data-route="practicar">Practicar</a>
+        <a href="#clasicas" data-route="clasicas">Clásicas</a>
+        <a href="#taller" data-route="taller">Taller</a>
+        <a href="#licencia" data-route="licencia">Licencia</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-dot" id="network-status" role="status" aria-live="polite">
+          <span class="status-dot__label" id="network-status-label">Disponible</span>
+        </span>
+        <button type="button" class="auth-btn" id="auth-action-btn" aria-label="Iniciar sesión con Google">
+          <span class="auth-avatar" id="auth-avatar" aria-hidden="true" hidden></span>
+          <span class="auth-btn__label" id="auth-btn-label">Entrar con Google</span>
+        </button>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma / Switch language">EN</button>
+        <button type="button" class="icon-btn" id="open-settings-btn" aria-label="Ajustes de Scriptorium">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <div class="wrap" id="auth-fallback-root"></div>
+    <div class="wrap" id="view-root"></div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="wrap footer-inner">
+      <span id="footer-note">Scriptorium Language Studio · Quito, Ecuador · Estudio de lenguas antiguas.</span>
+      <nav class="footer-links" aria-label="Enlaces externos">
+        <a href="../index.html" id="footer-site">Sitio principal</a>
+        <a href="../shop.html" id="footer-shop">Tienda</a>
+        <a href="../privacidad.html" id="footer-privacy">Privacidad</a>
+      </nav>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
+    <a href="#atlas" data-route="atlas">Atlas</a>
+    <a href="#practicar" data-route="practicar">Practicar</a>
+    <a href="#clasicas" data-route="clasicas">Clásicas</a>
+    <a href="#taller" data-route="taller">Taller</a>
+    <a href="#licencia" data-route="licencia">Licencia</a>
+  </nav>
+
+  <!-- Native Modal Dialog: Deep Philological Card & Personal Notebook -->
+  <dialog id="glyph-dialog" closedby="any" aria-labelledby="glyph-dialog-title">
+    <div class="dlg-body" id="glyph-dialog-body"></div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Collection Unlock / License -->
+  <dialog id="license-dialog" closedby="any" aria-labelledby="license-dialog-title">
+    <div class="dlg-body" id="license-dialog-body"></div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Settings, Backup & Optional Gemini Key -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dlg-body" id="settings-dialog-body"></div>
+  </dialog>
+
+  <!-- Reuse Gumroad store links from root shop-config.js -->
+  <script src="../shop-config.js" onerror="window.SCRIPTORIUM_SHOP=window.SCRIPTORIUM_SHOP||{};"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

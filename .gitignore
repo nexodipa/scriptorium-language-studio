@@ -12,3 +12,16 @@ abrir-scriptorium.bat
 
 # OneDrive temp files
 .fuse_hidden*
+
+# Node dependencies and local secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Local Firebase configuration and generated client SDK bundle
+.firebaserc
+firebase-applet-config.json
+app/js/firebase-sdk-bundle.js
+app/js/firebase-sdk-bundle.LICENSE.txt
+

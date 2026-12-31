@@ -1,0 +1,59 @@
+/* Scriptorium PWA — A4 Print Stylesheet */
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #0b0a0a !important;
+    font-size: 9.5pt !important;
+  }
+
+  .app-header,
+  .mobile-nav,
+  .app-footer,
+  .view-header,
+  .tablist,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+
+  .app-main,
+  .wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  [role="tabpanel"][hidden] {
+    display: none !important;
+  }
+
+  .a4-preview {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .a4-cell,
+  .a4-section,
+  table {
+    break-inside: avoid;
+  }
+
+  .a4-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .a4-header {
+    border-bottom: 2.5pt solid #a3151f !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

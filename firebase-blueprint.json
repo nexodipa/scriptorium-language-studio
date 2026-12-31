@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "StudyCard": {
+      "title": "SM-2 Study Card State",
+      "description": "Per-user spaced repetition scheduling state for a glyph or vocabulary card.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "itemId": {
+          "type": "string",
+          "description": "Identifier of the script sign or Latin/Greek vocabulary lemma.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "scriptId": {
+          "type": "string",
+          "description": "Collection sheet code (H00-H06, latin-m1/m2/m3, greek-m1, saved).",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "repetitions": {
+          "type": "number",
+          "description": "Successful consecutive reviews count."
+        },
+        "intervalDays": {
+          "type": "number",
+          "description": "Current interval in days until next due review."
+        },
+        "easeFactor": {
+          "type": "number",
+          "description": "SM-2 ease factor (>= 1.3)."
+        },
+        "lapses": {
+          "type": "number",
+          "description": "Total lapses count."
+        },
+        "lastReviewedAt": {
+          "type": "number",
+          "description": "Unix epoch milliseconds of last review."
+        },
+        "nextDueAt": {
+          "type": "number",
+          "description": "Unix epoch milliseconds when card is next due."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["ownerId", "itemId", "scriptId", "repetitions", "intervalDays", "easeFactor", "lapses", "lastReviewedAt", "nextDueAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "Personal Philological Note & Bookmark",
+      "description": "Per-user philological note and optional bookmark attached to a sign or reading entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "refId": {
+          "type": "string",
+          "description": "Atlas sign ID or Latin/Greek token reference.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "scriptId": {
+          "type": "string",
+          "description": "Sheet ID (H00-H06) or course module identifier.",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short label or transliteration heading.",
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "description": "Personal philological annotation text.",
+          "maxLength": 2000
+        },
+        "bookmarked": {
+          "type": "boolean",
+          "description": "Whether this item is bookmarked in the Atlas."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server last-update timestamp."
+        }
+      },
+      "required": ["ownerId", "refId", "scriptId", "title", "body", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "ExerciseProgress": {
+      "title": "Classical Languages Exercise Progress",
+      "description": "Tracks user answers and mastery across Latin Modules 0-3 and Ancient Greek M0-1 drills.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "exerciseId": {
+          "type": "string",
+          "description": "Exercise identifier.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Module identifier (m0, m1, m2, m3, grc-m1).",
+          "maxLength": 16,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "Whether the latest attempt was correct."
+        },
+        "attempts": {
+          "type": "number",
+          "description": "Total number of attempts."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["ownerId", "exerciseId", "moduleId", "isCorrect", "attempts", "updatedAt"]
+    },
+    "A4Preset": {
+      "title": "Saved A4 Reference Sheet Preset",
+      "description": "Saved custom A4 sheet configuration with title and selected sections.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "description": "Sheet title printed at the top of the A4 page.",
+          "maxLength": 120
+        },
+        "sections": {
+          "type": "array",
+          "description": "Selected sheet IDs and optional sections (max 12).",
+          "items": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "includeBookmarks": {
+          "type": "boolean",
+          "description": "Whether to include bookmarked signs and notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "sections", "includeBookmarks", "createdAt", "updatedAt"]
+    },
+    "UserStats": {
+      "title": "Per-User Study Streak & Daily Goal Stats",
+      "description": "Tracks total reviews, daily streak, daily review counter, and configurable daily goal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "reviewsTotal": {
+          "type": "number",
+          "description": "Cumulative SM-2 review count."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Consecutive study days streak."
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD of most recent review (or empty string).",
+          "maxLength": 10
+        },
+        "dailyCount": {
+          "type": "number",
+          "description": "Reviews completed on lastStudyDate."
+        },
+        "dailyGoal": {
+          "type": "number",
+          "description": "Target daily review count (1..500)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["ownerId", "reviewsTotal", "streakDays", "lastStudyDate", "dailyCount", "dailyGoal", "updatedAt"]
+    },
+    "UserEntitlement": {
+      "title": "Server-Managed Collection Entitlement",
+      "description": "Server-written record reflecting verified Gumroad unlocks (collection or individual H01-H06) or explicit evaluator demo state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "maxLength": 128
+        },
+        "unlockedProducts": {
+          "type": "array",
+          "description": "List of unlocked sheet IDs (H00-H06, coleccion).",
+          "items": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "demoUnlock": {
+          "type": "boolean",
+          "description": "Whether evaluator demo access is enabled."
+        },
+        "source": {
+          "type": "string",
+          "description": "Entitlement verification source (e.g. gumroad).",
+          "maxLength": 40
+        },
+        "licenseKeyHash": {
+          "type": "string",
+          "description": "SHA-256 truncated hash of redeemed license purchase.",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "unlockedProducts", "demoUnlock", "updatedAt"]
+    },
+    "RedeemedKey": {
+      "title": "Redeemed License Key Registry",
+      "description": "Server-only registry preventing a single Gumroad license key from unlocking unlimited accounts and supporting webhook revocation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owning Firebase Auth UID.",
+          "maxLength": 128
+        },
+        "productCode": {
+          "type": "string",
+          "description": "Product code unlocked (coleccion or H01-H06).",
+          "maxLength": 24
+        },
+        "purchaseId": {
+          "type": "string",
+          "description": "Canonical Gumroad purchase identifier.",
+          "maxLength": 128
+        },
+        "source": {
+          "type": "string",
+          "description": "Verification source.",
+          "maxLength": 40
+        },
+        "revoked": {
+          "type": "boolean",
+          "description": "Whether refunded/disputed/chargebacked via webhook."
+        },
+        "redeemedAt": {
+          "type": "string",
+          "description": "Server redemption timestamp."
+        },
+        "revokedAt": {
+          "type": "string",
+          "description": "Optional server revocation timestamp."
+        }
+      },
+      "required": ["uid", "source", "redeemedAt"]
+    }
+  },
+  "firestore": {
+    "/study_cards/{cardDocId}": {
+      "schema": "StudyCard",
+      "description": "Per-user SM-2 spaced repetition review state."
+    },
+    "/study_notes/{noteId}": {
+      "schema": "StudyNote",
+      "description": "Per-user philological notes and bookmarks."
+    },
+    "/exercise_progress/{progressId}": {
+      "schema": "ExerciseProgress",
+      "description": "Per-user Latin Module 0-3 and Ancient Greek M0-1 exercise mastery."
+    },
+    "/a4_presets/{presetId}": {
+      "schema": "A4Preset",
+      "description": "Per-user saved printable A4 sheet configurations."
+    },
+    "/user_stats/{userId}": {
+      "schema": "UserStats",
+      "description": "Per-user study streak, daily review counter, and daily goal."
+    },
+    "/user_entitlements/{userId}": {
+      "schema": "UserEntitlement",
+      "description": "Server-authoritative entitlement state (read by owner, written only by Admin SDK)."
+    },
+    "/redeemed_keys/{keyHash}": {
+      "schema": "RedeemedKey",
+      "description": "Server-only redeemed Gumroad key registry (all client access denied)."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Scriptorium — Estudio de Lenguas Antiguas",
+  "short_name": "Scriptorium",
+  "description": "Atlas interactivo de 7 escrituras antiguas, repetición espaciada SM-2, estudio de caligrafía, lector morfológico de latín con tutor filológico y taller A4 offline-first.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5eee1",
+  "theme_color": "#0b0a0a",
+  "lang": "es",
+  "categories": ["education", "reference", "books"],
+  "icons": [
+    {
+      "src": "../assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/logo-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
